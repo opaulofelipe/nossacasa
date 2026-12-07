@@ -1,4 +1,4 @@
-const CACHE='nossacasa-shell-root-v3';
+const CACHE='nossacasa-shell-root-v4';
 const assets=['./','./index.html','./site/style.css','./site/app.js','./site/firebase-config.js','./manifest.webmanifest','./site/icon-192.png','./site/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(assets)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('nossacasa-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
