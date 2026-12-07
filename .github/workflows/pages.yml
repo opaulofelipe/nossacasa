@@ -2,7 +2,7 @@ name: Publicar Nossa Casa
 on:
   push:
     branches: [main]
-    paths: ['site/**', '.github/workflows/pages.yml']
+    paths: ['site/**', 'index.html', 'manifest.webmanifest', 'sw.js', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
