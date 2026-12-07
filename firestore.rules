@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function member(h) { return signedIn() && get(/databases/$(database)/documents/households/$(h)/members/$(request.auth.uid)).data.active == true; }
+    function valid(d) {
+      return d.keys().hasAll(['name','done','createdBy','createdAt','updatedBy','updatedAt'])
+        && d.keys().hasOnly(['name','done','createdBy','createdAt','updatedBy','updatedAt'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 100
+        && d.done is bool && d.createdBy is string && d.createdAt is timestamp
+        && d.updatedBy == request.auth.uid && d.updatedAt == request.time;
+    }
+    match /households/{h}/members/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid && h == 'casa';
+      allow list, create, update, delete: if false;
+    }
+    match /households/{h}/marketItems/{item} {
+      allow read: if h == 'casa' && member(h);
+      allow create: if h == 'casa' && member(h) && valid(request.resource.data)
+        && request.resource.data.createdBy == request.auth.uid && request.resource.data.createdAt == request.time
+        && request.resource.data.done == false;
+      allow update: if h == 'casa' && member(h) && valid(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done','updatedBy','updatedAt']);
+      allow delete: if h == 'casa' && member(h);
+    }
+  }
+}
