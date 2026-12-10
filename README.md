@@ -28,7 +28,7 @@ Hub privado do casal. Primeiro módulo: lista de mercado. O site está em `site/
 4. Abra o documento `casa`, clique em Iniciar coleção, ID `members`.
 5. Crie um documento cujo ID é exatamente o UID da primeira pessoa e adicione o campo `active` (tipo boolean, valor true). Repita para a segunda pessoa, com o UID dela. Não use o e-mail como ID.
 6. Voltem ao site. O acesso deverá ser liberado automaticamente, ou usem Verificar acesso novamente. Para revogar uma conta, altere `active` para false no console.
-7. Testem em dois dispositivos: adicionar um produto, marcar comprado, desmarcar, excluir e confirmar a atualização em ambos. Testem também uma conta não autorizada (deve ficar bloqueada). O app não cria autorizações sozinho.
+7. Testem em dois dispositivos: adicionar um produto, editar seu nome, marcar comprado, desmarcar, excluir e confirmar a atualização em ambos. Testem também uma conta não autorizada (deve ficar bloqueada). O app não cria autorizações sozinho.
 
 ## 4. Testar antes da configuração
 
@@ -40,12 +40,12 @@ Abra o site no Safari > Compartilhar > Adicionar à Tela de Início. A primeira 
 
 ## 6. Atualizações
 
-Alterações em `site/` na branch main disparam publicação pelo GitHub Actions. Regras do Firestore são publicadas separadamente. Para evitar vincular credenciais administrativas automaticamente a um repositório público, este pacote não inclui deploy automático de regras com credenciais. Se desejar automatizar regras, configure identidade de implantação de privilégios mínimos e workflow protegido ou use localmente `firebase deploy --only firestore:rules --project ID_DO_NOVO_PROJETO` após `firebase login`. Não reutilize a identidade/projeto dos jogos sem revisar permissões.
+Alterações em `site/` na branch main disparam publicação pelo GitHub Actions. Regras do Firestore são publicadas separadamente. A edição de itens exige a publicação da versão atualizada de `firestore.rules` no projeto Nossa Casa (permite alterar `name`, preservando os metadados de criação). Para evitar vincular credenciais administrativas automaticamente a um repositório público, este pacote não inclui deploy automático de regras com credenciais. Se desejar automatizar regras, configure identidade de implantação de privilégios mínimos e workflow protegido ou use localmente `firebase deploy --only firestore:rules --project ID_DO_NOVO_PROJETO` após `firebase login`. Não reutilize a identidade/projeto dos jogos sem revisar permissões.
 
 ## Dados e limites
 
 - Lista: `households/casa/marketItems/{id}`; membros: `households/casa/members/{uid}`. Outros módulos permanecem bloqueados até terem regras específicas.
-- Cada item contém apenas nome, estado de conclusão e metadados técnicos de autoria e data. Ambos podem marcar, desmarcar ou excluir permanentemente qualquer item. Não há categorias, preços ou histórico de compras.
+- Cada item contém apenas nome, estado de conclusão e metadados técnicos de autoria e data. Ambos podem editar o nome, marcar, desmarcar ou excluir permanentemente qualquer item. Não há categorias, preços ou histórico de compras.
 - Esta versão substitui o esquema anterior; se já houver documentos criados na versão anterior, será necessário migrá-los antes de utilizar a nova lista.
 - Firebase usa `onSnapshot` para sincronização. A alteração simultânea do mesmo item segue a última gravação aceita. A interface indica gravações pendentes. Não há garantia de funcionamento offline após fechar a página; o service worker guarda apenas arquivos estáticos.
 - Não foram fornecidos projeto, domínio ou UIDs reais. A sincronização e as regras devem ser validadas no projeto novo antes do uso real.

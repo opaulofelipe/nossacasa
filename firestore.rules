@@ -20,7 +20,7 @@ service cloud.firestore {
         && request.resource.data.createdBy == request.auth.uid && request.resource.data.createdAt == request.time
         && request.resource.data.done == false;
       allow update: if h == 'casa' && member(h) && valid(request.resource.data)
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done','updatedBy','updatedAt']);
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','done','updatedBy','updatedAt']);
       allow delete: if h == 'casa' && member(h);
     }
   }
